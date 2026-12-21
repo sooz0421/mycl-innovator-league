@@ -114,12 +114,12 @@ li::before{content:"";position:absolute;left:1px;top:.55em;width:5px;height:5px;
   sh.addEventListener('click',e=>{if(e.target===sh)sh.hidden=true});
 }
 </script>
-<div class="sheet" id="vh" hidden><div class="sh-in"><p class="sh-t">연락처 파일을 받았어요</p><p class="sh-v" style="font-size:18px">양수정_연락처.vcf</p><p class="sh-m">알림창이나 '다운로드'에서 파일을 눌러 열면<br>연락처 앱에 바로 저장돼요</p><div class="sh-b"><button type="button" class="sh-x" id="vhx">확인</button></div></div></div>
+<div class="sheet" id="vh" hidden><div class="sh-in"><p class="sh-v" style="font-size:20px">연락처가 도착했어요!</p><p class="sh-m" style="font-size:14px;line-height:1.55;margin-top:10px">화면 위 알림에서 <b style="color:#1d2a2a">양수정 팀장</b>을 눌러 주세요.<br>연락처에 바로 저장할 수 있어요.</p><div class="sh-b"><button type="button" class="sh-x" id="vhx">확인</button></div></div></div>
 <script>
 {
   const a=document.getElementById('vc'),vh=document.getElementById('vh');
   if(a&&/Android/i.test(navigator.userAgent)){
-    a.setAttribute('download','양수정_연락처.vcf');
+    a.setAttribute('download','양수정 팀장.vcf');
     a.addEventListener('click',()=>{setTimeout(()=>{vh.hidden=false},800)});
     document.getElementById('vhx').addEventListener('click',()=>{vh.hidden=true});
   }
