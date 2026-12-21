@@ -120,13 +120,7 @@ li::before{content:"";position:absolute;left:1px;top:.55em;width:5px;height:5px;
   const a=document.getElementById('vc'),vh=document.getElementById('vh');
   if(a&&/Android/i.test(navigator.userAgent)){
     a.setAttribute('download','양수정_연락처.vcf');
-    let file=null;
-    fetch('yangsujeong.vcf').then(r=>r.blob()).then(b=>{file=new File([b],'양수정_연락처.vcf',{type:'text/vcard'})}).catch(()=>{});
-    a.addEventListener('click',e=>{
-      let ok=false;try{ok=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(_){}
-      if(ok){e.preventDefault();navigator.share({files:[file]}).catch(()=>{});return}
-      setTimeout(()=>{vh.hidden=false},700);
-    });
+    a.addEventListener('click',()=>{setTimeout(()=>{vh.hidden=false},800)});
     document.getElementById('vhx').addEventListener('click',()=>{vh.hidden=true});
   }
 }
@@ -137,7 +131,7 @@ li::before{content:"";position:absolute;left:1px;top:.55em;width:5px;height:5px;
   let file=null;
   fetch('card.jpg').then(r=>r.blob()).then(b=>{file=new File([b],'양수정_명함.jpg',{type:'image/jpeg'})}).catch(()=>{});
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  const mobile=ios||/Android/i.test(navigator.userAgent);
+  const mobile=ios;
   a.addEventListener('click',e=>{
     if(mobile&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
       e.preventDefault();
